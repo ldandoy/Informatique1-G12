@@ -23,7 +23,7 @@ int main(void) {
 		if (kbhit()) {
 			touche = getch();
 
-			move(touche, matrice, &chatx, &chaty);
+			// move(touche, matrice, &chatx, &chaty);
 
 			/*if(touche == 'e') {
 				chatx --;
