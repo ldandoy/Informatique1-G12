@@ -1,0 +1,1 @@
+void generate_matrice(char matrice[LIGNES][COLS]);

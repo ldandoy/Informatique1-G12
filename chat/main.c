@@ -1,25 +1,35 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <conio.h>
+#include <windows.h>
+#include "params.h"
 #include "ui.h"
+#include "game.h"
 
 int main(void) {
+	SetConsoleOutputCP(CP_UTF8);
 	unsigned char touche;
-	int chatx_o=2, chaty_o=3;
-	system("clear");
-	printf("Chargement...");
+	int chatx=STARTX, chaty=STARTY;
+	char matrice[LIGNES][COLS];
 
-	affichagegrille(5, 5, chatx_o, chaty_o);
+	generate_matrice(matrice);
+	
+	loading();
+	system("clear");
+
+	affichagegrille(matrice);
 
 	do {
 		if (kbhit()) {
 			touche = getch();
 
-			if(touche == 'e') {
-				chatx_o --;
-			}
+			move(touche, matrice, &chatx, &chaty);
 
-			affichagegrille(5, 5, chatx_o, chaty_o);
+			/*if(touche == 'e') {
+				chatx --;
+			}*/
+
+			affichagegrille(matrice);
 		}
 	} while(touche != 'q');
 

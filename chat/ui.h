@@ -1,3 +1,3 @@
-void affichagegrille(int rows, int cols, int chatx, int chaty);
+void affichagegrille(char matrice[LIGNES][COLS]);
 
 void loading();

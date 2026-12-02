@@ -1,31 +1,31 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <unistd.h>
+#include "params.h"
 
 void affichagegrille(
-	int rows, int cols, int chatx, int chaty
+	char matrice[LIGNES][COLS]
 ) {
 	system("clear");
 
-	for(int i=0; i<rows; i++) {
-		for(int y=0; y<cols; y++) {
-			if (i==0 || i==rows-1) {
-				printf("#");
-			} else if (y==0 || y==cols-1) {
-				printf("#");
-			} else if (i==chatx && y==chaty) { 
-				printf("c");
-			}else {
-				printf(" ");
-			}
+	for(int i=0; i<LIGNES; i++) {
+		for(int j=0; j<COLS; j++) {
+			printf("%c", matrice[i][j]);
 		}
 		printf("\n");
 	}
 }
 
 void loading() {
+	system("clear");
 	printf("Chargement.");
+	sleep(0.8);
 
+	system("clear");
 	printf("Chargement..");
+	sleep(0.9);
 
+	system("clear");
 	printf("Chargement...");
+	sleep(1);
 }
